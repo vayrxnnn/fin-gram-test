@@ -5,34 +5,301 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Зачёт — Финансовая грамотность</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; line-height: 1.5; }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
-    .card { border: 1px solid #ddd; border-radius: 12px; padding: 24px; }
-    .option { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px; border: 1px solid #ccc; border-radius: 8px; background: #fff; cursor: pointer; }
-    .option.correct { border-color: #16a34a; background: #dcfce7; }
-    .option.wrong { border-color: #dc2626; background: #fee2e2; }
-    .meta { color: #555; font-size: 14px; margin-bottom: 10px; }
-    .box { margin-top: 14px; padding: 12px; background: #f4f4f5; border-radius: 8px; }
-    .primary { background: #111827; color: #fff; border-color: #111827; margin-top: 14px; }
+    :root {
+      --bg-dark: #0b0816;
+      --bg-glow-1: rgba(139, 92, 246, 0.25);
+      --bg-glow-2: rgba(192, 132, 252, 0.16);
+      --card-bg: rgba(24, 18, 43, 0.78);
+      --card-border: rgba(167, 139, 250, 0.22);
+      --text-main: #f5f3ff;
+      --text-muted: #b8aedb;
+      --accent: #8b5cf6;
+      --accent-hover: #a78bfa;
+      --accent-grad: linear-gradient(135deg, #7c3aed, #a855f7, #c084fc);
+      --option-bg: rgba(39, 29, 68, 0.72);
+      --option-hover: rgba(124, 58, 237, 0.22);
+      --correct-bg: rgba(16, 185, 129, 0.16);
+      --correct-border: #34d399;
+      --wrong-bg: rgba(244, 63, 94, 0.16);
+      --wrong-border: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 85% 85%, var(--bg-glow-2), transparent 40%),
+        linear-gradient(160deg, #0b0816 0%, #150e2b 50%, #0f0a21 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #f5f3ff, #d8b4fe, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(12px);
+    }
+
+    select:hover, button:hover {
+      border-color: var(--accent-hover);
+      background: rgba(54, 38, 96, 0.85);
+    }
+
+    select:focus, button:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+
+    select option {
+      background: #18122b;
+      color: var(--text-main);
+    }
+
+    .score-pill {
+      font-size: 0.88rem;
+      color: #e9d5ff;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(18px);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(167, 139, 250, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-grad);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      color: #ddd6fe;
+      background: rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    h2.question-title {
+      margin: 0 0 20px;
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      background: var(--option-bg);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .option:hover:not(.disabled) {
+      border-color: var(--accent-hover);
+      background: var(--option-hover);
+      transform: translateY(-1px);
+    }
+
+    .option.correct {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+      color: #ecfdf5;
+    }
+
+    .option.wrong {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+      color: #fff1f2;
+    }
+
+    .option.disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.12);
+      border-left: 3px solid #a855f7;
+      color: #ede9fe;
+      font-size: 0.94rem;
+    }
+
+    .primary {
+      margin-top: 18px;
+      border: none;
+      background: var(--accent-grad);
+      color: #fff;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+    }
+
+    .primary:hover {
+      background: linear-gradient(135deg, #6d28d9, #9333ea, #a855f7);
+      transform: translateY(-1px);
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .result-score {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin: 10px 0 6px;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <select id="topicFilter"></select>
-    <button id="shuffleBtn" type="button">Перемешать</button>
+  <div class="container">
+    <header>
+      <h1>Финансовая грамотность</h1>
+      <p>Тренажёр к дифференцированному зачёту</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="controls">
+        <select id="topicFilter"></select>
+        <button id="shuffleBtn" type="button">Перемешать вопросы</button>
+      </div>
+      <div class="score-pill" id="scorePill">Верно: 0</div>
+    </div>
+
+    <div class="card" id="app">Загрузка вопросов...</div>
   </div>
-  <div class="card" id="app">Загрузка...</div>
 
   <script>
     const app = document.getElementById("app");
     const topicFilter = document.getElementById("topicFilter");
+    const scorePill = document.getElementById("scorePill");
+
     let allQuestions = [];
     let deck = [];
     let index = 0;
     let score = 0;
     let answered = false;
-    let revealed = false;
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
     async function init() {
       const res = await fetch("./questions.json");
@@ -42,7 +309,7 @@
       topicFilter.innerHTML = topics.map(t => `<option value="${t}">${t}</option>`).join("");
       topicFilter.onchange = applyFilter;
       document.getElementById("shuffleBtn").onclick = () => {
-        deck = [...deck].sort(() => Math.random() - 0.5);
+        deck = shuffle(deck);
         resetRun();
       };
 
@@ -60,76 +327,94 @@
     function resetRun() {
       index = 0;
       score = 0;
+      updateScorePill();
       render();
+    }
+
+    function updateScorePill() {
+      scorePill.textContent = `Верно: ${score} / ${deck.length}`;
     }
 
     function render() {
       if (!deck.length) {
-        app.innerHTML = "<p>Вопросов нет.</p>";
+        app.innerHTML = "<p>Вопросов по выбранной теме нет.</p>";
         return;
       }
+
       if (index >= deck.length) {
+        const pct = Math.round((score / deck.length) * 100);
         app.innerHTML = `
-          <h2>Готово</h2>
-          <p>Тестовых баллов: ${score}</p>
-          <button class="primary" onclick="resetRun()">Пройти заново</button>
+          <div class="result-box">
+            <h2 class="question-title">Зачёт пройден!</h2>
+            <div class="result-score">${score} / ${deck.length}</div>
+            <p style="color: var(--text-muted); margin: 0 0 10px;">Результат: ${pct}% правильных ответов</p>
+            <button class="primary" onclick="resetRun()">Пройти заново</button>
+          </div>
         `;
         return;
       }
 
       const q = deck[index];
       answered = false;
-      revealed = false;
-      const hasOptions = Array.isArray(q.options) && q.options.length > 0;
+      const progress = Math.round((index / deck.length) * 100);
+
+      // Перемешиваем варианты, сохраняя метку правильного ответа
+      const mixedOptions = shuffle(
+        q.options.map((text, origIndex) => ({
+          text,
+          isCorrect: origIndex === q.answer
+        }))
+      );
 
       app.innerHTML = `
-        <div class="meta">#${q.id} · ${q.topic} · ${index + 1} / ${deck.length}</div>
-        <h2>${q.question}</h2>
-        <div id="body"></div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: ${progress}%"></div>
+        </div>
+        <div class="meta">
+          <span class="badge">${q.topic}</span>
+          <span>Билет #${q.id} · Вопрос ${index + 1} из ${deck.length}</span>
+        </div>
+        <h2 class="question-title">${q.question}</h2>
+        <div class="options-list" id="options"></div>
+        <div id="extra"></div>
       `;
 
-      const body = document.getElementById("body");
-      if (hasOptions) {
-        q.options.forEach((text, i) => {
-          const btn = document.createElement("button");
-          btn.className = "option";
-          btn.textContent = text;
-          btn.onclick = () => checkAnswer(i, btn, q);
-          body.appendChild(btn);
-        });
-      } else {
-        body.innerHTML = `
-          <div class="meta">Вариантов из лекций нет — режим самопроверки</div>
-          <button class="primary" id="revealBtn">Показать опору / заметку</button>
-          <div id="note"></div>
-        `;
-        document.getElementById("revealBtn").onclick = () => {
-          if (revealed) return;
-          revealed = true;
-          document.getElementById("note").innerHTML = `
-            <div class="box">${q.explanation || "В загруженных файлах по этому пункту нет готового конспекта — впиши свои тезисы в questions.json."}</div>
-            <button class="primary" onclick="nextQ()">Дальше</button>
-          `;
-        };
-      }
+      const optionsEl = document.getElementById("options");
+      mixedOptions.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = item.text;
+        btn.dataset.correct = item.isCorrect ? "1" : "0";
+        btn.onclick = () => checkAnswer(btn, q);
+        optionsEl.appendChild(btn);
+      });
     }
 
-    function checkAnswer(chosen, btn, q) {
+    function checkAnswer(chosenBtn, q) {
       if (answered) return;
       answered = true;
-      const buttons = [...document.querySelectorAll(".option")];
-      buttons.forEach((b, i) => {
-        if (i === q.answer) b.classList.add("correct");
-      });
-      if (chosen === q.answer) score++;
-      else btn.classList.add("wrong");
 
-      const box = document.createElement("div");
-      box.innerHTML = `
+      const buttons = [...document.querySelectorAll(".option")];
+      buttons.forEach(b => {
+        b.classList.add("disabled");
+        if (b.dataset.correct === "1") {
+          b.classList.add("correct");
+        }
+      });
+
+      if (chosenBtn.dataset.correct === "1") {
+        score++;
+        updateScorePill();
+      } else {
+        chosenBtn.classList.add("wrong");
+      }
+
+      document.getElementById("extra").innerHTML = `
         ${q.explanation ? `<div class="box">${q.explanation}</div>` : ""}
-        <button class="primary" onclick="nextQ()">Дальше</button>
+        <button class="primary" onclick="nextQ()">
+          ${index + 1 === deck.length ? "Показать результат" : "Дальше"}
+        </button>
       `;
-      document.getElementById("body").appendChild(box);
     }
 
     function nextQ() {
