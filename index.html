@@ -45,7 +45,34 @@
       line-height: 1.5;
     }
 
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath fill='%23c084fc' fill-opacity='0.35' d='M34 42c0-7 6-12 13-12 4 0 8 2 10 6 2-4 6-6 10-6 7 0 13 5 13 12 0 11-12 19-23 28-11-9-23-17-23-28z'/%3E%3Cpath fill='%23a855f7' fill-opacity='0.22' d='M84 92c0-4 3-7 7-7 2 0 4 1 6 3 2-2 4-3 6-3 4 0 7 3 7 7 0 6-7 11-13 16-6-5-13-10-13-16z'/%3E%3C/svg%3E");
+      background-size: 140px 140px;
+      mask-image: radial-gradient(circle at 50% 45%, #000 35%, transparent 92%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 35%, transparent 92%);
+      animation: hearts-drift 60s linear infinite;
+      will-change: background-position;
+    }
+
+    @keyframes hearts-drift {
+      from { background-position: 0 0; }
+      to   { background-position: 140px 140px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hearts-bg {
+        animation: none;
+      }
+    }
+
     .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 780px;
     }
@@ -264,6 +291,7 @@
   </style>
 </head>
 <body>
+  <div class="hearts-bg" aria-hidden="true"></div>
   <div class="container">
     <header>
       <h1>Финансовая грамотность</h1>
