@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зачёт — Финансовая грамотность</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; line-height: 1.5; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 24px; }
+    .option { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px; border: 1px solid #ccc; border-radius: 8px; background: #fff; cursor: pointer; }
+    .option.correct { border-color: #16a34a; background: #dcfce7; }
+    .option.wrong { border-color: #dc2626; background: #fee2e2; }
+    .meta { color: #555; font-size: 14px; margin-bottom: 10px; }
+    .box { margin-top: 14px; padding: 12px; background: #f4f4f5; border-radius: 8px; }
+    .primary { background: #111827; color: #fff; border-color: #111827; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <select id="topicFilter"></select>
+    <button id="shuffleBtn" type="button">Перемешать</button>
+  </div>
+  <div class="card" id="app">Загрузка...</div>
+
+  <script>
+    const app = document.getElementById("app");
+    const topicFilter = document.getElementById("topicFilter");
+    let allQuestions = [];
+    let deck = [];
+    let index = 0;
+    let score = 0;
+    let answered = false;
+    let revealed = false;
+
+    async function init() {
+      const res = await fetch("./questions.json");
+      allQuestions = await res.json();
+
+      const topics = ["Все темы", ...new Set(allQuestions.map(q => q.topic))];
+      topicFilter.innerHTML = topics.map(t => `<option value="${t}">${t}</option>`).join("");
+      topicFilter.onchange = applyFilter;
+      document.getElementById("shuffleBtn").onclick = () => {
+        deck = [...deck].sort(() => Math.random() - 0.5);
+        resetRun();
+      };
+
+      applyFilter();
+    }
+
+    function applyFilter() {
+      const selected = topicFilter.value;
+      deck = selected === "Все темы"
+        ? [...allQuestions]
+        : allQuestions.filter(q => q.topic === selected);
+      resetRun();
+    }
+
+    function resetRun() {
+      index = 0;
+      score = 0;
+      render();
+    }
+
+    function render() {
+      if (!deck.length) {
+        app.innerHTML = "<p>Вопросов нет.</p>";
+        return;
+      }
+      if (index >= deck.length) {
+        app.innerHTML = `
+          <h2>Готово</h2>
+          <p>Тестовых баллов: ${score}</p>
+          <button class="primary" onclick="resetRun()">Пройти заново</button>
+        `;
+        return;
+      }
+
+      const q = deck[index];
+      answered = false;
+      revealed = false;
+      const hasOptions = Array.isArray(q.options) && q.options.length > 0;
+
+      app.innerHTML = `
+        <div class="meta">#${q.id} · ${q.topic} · ${index + 1} / ${deck.length}</div>
+        <h2>${q.question}</h2>
+        <div id="body"></div>
+      `;
+
+      const body = document.getElementById("body");
+      if (hasOptions) {
+        q.options.forEach((text, i) => {
+          const btn = document.createElement("button");
+          btn.className = "option";
+          btn.textContent = text;
+          btn.onclick = () => checkAnswer(i, btn, q);
+          body.appendChild(btn);
+        });
+      } else {
+        body.innerHTML = `
+          <div class="meta">Вариантов из лекций нет — режим самопроверки</div>
+          <button class="primary" id="revealBtn">Показать опору / заметку</button>
+          <div id="note"></div>
+        `;
+        document.getElementById("revealBtn").onclick = () => {
+          if (revealed) return;
+          revealed = true;
+          document.getElementById("note").innerHTML = `
+            <div class="box">${q.explanation || "В загруженных файлах по этому пункту нет готового конспекта — впиши свои тезисы в questions.json."}</div>
+            <button class="primary" onclick="nextQ()">Дальше</button>
+          `;
+        };
+      }
+    }
+
+    function checkAnswer(chosen, btn, q) {
+      if (answered) return;
+      answered = true;
+      const buttons = [...document.querySelectorAll(".option")];
+      buttons.forEach((b, i) => {
+        if (i === q.answer) b.classList.add("correct");
+      });
+      if (chosen === q.answer) score++;
+      else btn.classList.add("wrong");
+
+      const box = document.createElement("div");
+      box.innerHTML = `
+        ${q.explanation ? `<div class="box">${q.explanation}</div>` : ""}
+        <button class="primary" onclick="nextQ()">Дальше</button>
+      `;
+      document.getElementById("body").appendChild(box);
+    }
+
+    function nextQ() {
+      index++;
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
