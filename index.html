@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   <title>Зачёт — Финансовая грамотность</title>
   <style>
     :root {
@@ -31,7 +34,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--text-main);
       background-color: var(--bg-dark);
       background-image:
@@ -90,6 +93,7 @@
       background: linear-gradient(90deg, #f5f3ff, #d8b4fe, #a78bfa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      font-family: "Unbounded", "Manrope", system-ui, sans-serif;
     }
 
     header p {
@@ -111,6 +115,60 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      
+    }
+
+        .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .range-wrap input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 110px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.25);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .range-wrap input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      border: 2px solid #f5f3ff;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+      cursor: pointer;
+    }
+
+    .range-wrap input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent-grad);
+      border: 2px solid #f5f3ff;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+      cursor: pointer;
+    }
+
+    #countValue {
+      min-width: 1.6em;
+      text-align: center;
+      color: #e9d5ff;
+      font-weight: 600;
     }
 
     select, button {
@@ -204,6 +262,7 @@
       font-weight: 600;
       line-height: 1.4;
       color: var(--text-main);
+      font-family: "Unbounded", "Manrope", system-ui, sans-serif;
     }
 
     .options-list {
@@ -288,6 +347,83 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
+        .mistakes {
+      margin: 24px 0 8px;
+      text-align: left;
+    }
+
+    .mistakes-title {
+      font-family: "Unbounded", "Manrope", system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fecdd3;
+      margin: 0 0 14px;
+      text-align: center;
+    }
+
+    .mistake-item {
+      display: flex;
+      gap: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+    }
+
+    .mistake-num {
+      flex: 0 0 auto;
+      font-weight: 700;
+      color: #fb7185;
+    }
+
+    .mistake-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .mistake-q {
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .mistake-answer {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .mistake-answer .label {
+      color: var(--text-muted);
+    }
+
+    .wrong-answer {
+      color: #fecdd3;
+    }
+
+    .correct-answer {
+      color: #a7f3d0;
+    }
+
+    .mistake-explain {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.12);
+      border-left: 2px solid #a855f7;
+      font-size: 0.86rem;
+      color: #ede9fe;
+      line-height: 1.45;
+    }
+
+    .no-mistakes {
+      color: #a7f3d0;
+      font-size: 0.95rem;
+      margin: 16px 0 4px;
+    }
   </style>
 </head>
 <body>
@@ -302,6 +438,11 @@
       <div class="controls">
         <select id="topicFilter"></select>
         <button id="shuffleBtn" type="button">Перемешать вопросы</button>
+        <label class="range-wrap">
+          <span>Вопросов:</span>
+          <input id="countRange" type="range" min="1" max="31" value="10" step="1" />
+          <span id="countValue">10</span>
+        </label>
       </div>
       <div class="score-pill" id="scorePill">Верно: 0</div>
     </div>
@@ -313,12 +454,15 @@
     const app = document.getElementById("app");
     const topicFilter = document.getElementById("topicFilter");
     const scorePill = document.getElementById("scorePill");
+    const countRange = document.getElementById("countRange");
+    const countValue = document.getElementById("countValue");
 
     let allQuestions = [];
     let deck = [];
     let index = 0;
     let score = 0;
     let answered = false;
+    let mistakes = [];
 
     function shuffle(arr) {
       const copy = [...arr];
@@ -346,15 +490,31 @@
 
     function applyFilter() {
       const selected = topicFilter.value;
-      deck = selected === "Все темы"
+      const base = selected === "Все темы"
         ? [...allQuestions]
         : allQuestions.filter(q => q.topic === selected);
+
+      // Максимум ползунка = число вопросов в выбранной теме
+      countRange.max = base.length;
+      if (Number(countRange.value) > base.length) {
+        countRange.value = base.length;
+      }
+      countValue.textContent = countRange.value;
+
+      const count = Number(countRange.value);
+      deck = base.slice(0, count);
+
       resetRun();
     }
+
+    countRange.addEventListener("input", () => {
+      applyFilter();
+    });
 
     function resetRun() {
       index = 0;
       score = 0;
+      mistakes = [];
       updateScorePill();
       render();
     }
@@ -369,13 +529,38 @@
         return;
       }
 
-      if (index >= deck.length) {
+            if (index >= deck.length) {
         const pct = Math.round((score / deck.length) * 100);
+
+        const mistakesHtml = mistakes.length
+          ? `
+            <div class="mistakes">
+              <h3 class="mistakes-title">Вопросы с ошибками (${mistakes.length})</h3>
+              ${mistakes.map((m, i) => `
+                <div class="mistake-item">
+                  <div class="mistake-num">${i + 1}.</div>
+                  <div class="mistake-body">
+                    <div class="mistake-q">${m.question}</div>
+                    <div class="mistake-answer wrong-answer">
+                      <span class="label">Ваш ответ:</span> ${m.chosen}
+                    </div>
+                    <div class="mistake-answer correct-answer">
+                      <span class="label">Правильный ответ:</span> ${m.correct}
+                    </div>
+                    ${m.explanation ? `<div class="mistake-explain">${m.explanation}</div>` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `
+          : `<p class="no-mistakes">Ошибок нет — отличный результат! 🎉</p>`;
+
         app.innerHTML = `
           <div class="result-box">
             <h2 class="question-title">Зачёт пройден!</h2>
             <div class="result-score">${score} / ${deck.length}</div>
             <p style="color: var(--text-muted); margin: 0 0 10px;">Результат: ${pct}% правильных ответов</p>
+            ${mistakesHtml}
             <button class="primary" onclick="resetRun()">Пройти заново</button>
           </div>
         `;
@@ -418,7 +603,7 @@
       });
     }
 
-    function checkAnswer(chosenBtn, q) {
+        function checkAnswer(chosenBtn, q) {
       if (answered) return;
       answered = true;
 
@@ -435,6 +620,13 @@
         updateScorePill();
       } else {
         chosenBtn.classList.add("wrong");
+        mistakes.push({
+          question: q.question,
+          topic: q.topic,
+          chosen: chosenBtn.textContent,
+          correct: q.options[q.answer],
+          explanation: q.explanation || ""
+        });
       }
 
       document.getElementById("extra").innerHTML = `
