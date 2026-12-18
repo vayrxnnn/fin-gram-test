@@ -1,0 +1,62 @@
+[
+  { "id": 1, "topic": "Деньги и экономика", "question": "Роль и функции денег", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 2, "topic": "Деньги и экономика", "question": "Виды современных денег, их основные характеристики", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 3, "topic": "Деньги и экономика", "question": "Денежная система", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 4, "topic": "Деньги и экономика", "question": "Основные риски, связанные с использованием денег", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 5, "topic": "Макроэкономика", "question": "Инфляция", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 6, "topic": "Макроэкономика", "question": "Валютный курс", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 7, "topic": "Макроэкономика", "question": "Безработица", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 8, "topic": "Потребитель и рынок", "question": "Роль рекламы и других способов продвижения товаров и услуг", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 9, "topic": "Безопасность", "question": "Финансовая безопасность в сфере денежного обращения", "options": [], "answer": 0, "explanation": "Дублирует № 12 в перечне.", "from_uploads": false },
+  { "id": 10, "topic": "Безопасность", "question": "Финансовая безопасность в сфере покупок", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 11, "topic": "Безопасность", "question": "Персональные данные и их значение для безопасного использования денег", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 12, "topic": "Безопасность", "question": "Финансовая безопасность в сфере денежного обращения", "options": [], "answer": 0, "explanation": "Дублирует № 9 в перечне.", "from_uploads": false },
+  { "id": 13, "topic": "Безопасность", "question": "Безопасность денежных операций в цифровой среде", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 14, "topic": "Кредиты и долг", "question": "Цели и основные инструменты заимствований", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 15, "topic": "Кредиты и долг", "question": "Основные инструменты заимствований", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 16, "topic": "Страхование", "question": "Страхование при кредитовании", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 17, "topic": "Страхование", "question": "Виды страхования", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 18, "topic": "Цифровые финансы", "question": "Финансовая безопасность и цифровая среда в сфере личных финансов", "options": [], "answer": 0, "explanation": "", "from_uploads": true },
+  { "id": 19, "topic": "Цифровые финансы", "question": "Дистанционное управление личными финансами", "options": [], "answer": 0, "explanation": "", "from_uploads": true },
+  { "id": 20, "topic": "Инвестиции", "question": "Цели инвестирования", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 21, "topic": "Инвестиции", "question": "Риски инвестирования", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 22, "topic": "Инвестиции", "question": "Индивидуальный инвестиционный счет", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 23, "topic": "Инвестиции", "question": "Мошенничество в сфере инвестиций", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 24, "topic": "Кредиты и долг", "question": "Кредитный потенциал", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  {
+    "id": 25,
+    "topic": "Налоги",
+    "question": "Какой платеж относится к местным налогам по материалам лекции?",
+    "options": ["Транспортный налог", "Земельный налог", "НДС", "Акцизы"],
+    "answer": 1,
+    "explanation": "К местным относятся земельный налог, налог на имущество физлиц и торговый сбор.",
+    "from_uploads": true
+  },
+  {
+    "id": 26,
+    "topic": "Предпринимательство",
+    "question": "Что в презентации названо связующей силой между капиталом, ресурсами и рабочей силой?",
+    "options": ["Налоговая база", "Предпринимательство", "Страхование", "Аудит"],
+    "answer": 1,
+    "explanation": "В слайдах «Три кита экономики» связующая сила — предпринимательство.",
+    "from_uploads": true
+  },
+  {
+    "id": 27,
+    "topic": "Банки и карты",
+    "question": "В чем особенность системы «Клиент-Банк» по документу о ДБО?",
+    "options": [
+      "Работает только через SMS без интернета",
+      "Устанавливается как программа, данные хранятся локально",
+      "Не поддерживает работу с платежными поручениями",
+      "Доступна только физическим лицам"
+    ],
+    "answer": 1,
+    "explanation": "Это «толстый клиент»: программа ставится на устройство, данные и ЭЦП хранятся на диске.",
+    "from_uploads": true
+  },
+  { "id": 28, "topic": "Потребитель и рынок", "question": "Программы лояльности", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 29, "topic": "Кредиты и долг", "question": "Кредит как инструмент заимствования", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 30, "topic": "Кредиты и долг", "question": "Виды кредитов", "options": [], "answer": 0, "explanation": "", "from_uploads": false },
+  { "id": 31, "topic": "Банки и карты", "question": "Виды пластиковых карт", "options": [], "answer": 0, "explanation": "", "from_uploads": false }
+]
